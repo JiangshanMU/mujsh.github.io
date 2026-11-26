@@ -59,7 +59,7 @@ Atmospheric Chemistry · Air Pollution Exposure · Machine Learning · Environme
 </ul>
 {% endif %}
 {% if member.links %}
-<p class="card-text" style="width: 100%;"><small>{% for link in member.links %}{{ link }}{% unless forloop.last %} | {% endunless %}{% endfor %}</small></p>
+<p class="card-text" style="width: 100%;"><small>{% for link in member.links %}{{ link }}{% unless forloop.last %} | {% endunless %}{% endfor %} | <a href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer">LinkedIn</a></small></p>
 {% endif %}
 </div>
 </div>
