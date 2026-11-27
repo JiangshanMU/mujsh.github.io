@@ -94,9 +94,9 @@ My research examines how emissions and climate shape air quality and how those c
 ## Research Interests
 
 <div style="margin-top: 10px; margin-bottom: 18px;">
-<p style="border-left: 3px solid #d9dee6; padding-left: 12px; margin-bottom: 14px;"><strong>Atmospheric Chemistry and Deposition</strong><br>How do changes in emissions and climate affect atmospheric composition, pollutant transport, and the deposition of nitrogen and sulfur to ecosystems?</p>
-<p style="border-left: 3px solid #d9dee6; padding-left: 12px; margin-bottom: 14px;"><strong>Exposure Inequality and Human Impacts</strong><br>How does exposure to air pollution and heat vary across places and populations, and what do those differences mean for health and labor productivity?</p>
-<p style="border-left: 3px solid #d9dee6; padding-left: 12px; margin-bottom: 0;"><strong>Data-Driven Atmospheric Modeling</strong><br>How can we combine observations, process-based models, and machine learning to estimate pollution where monitoring is sparse and predict how air quality responds to emission changes?</p>
+<p style="border-left: 3px solid #d9dee6; padding-left: 12px; margin-bottom: 14px;"><strong>Atmospheric Chemistry and Deposition</strong><br>The effects of emissions and climate on atmospheric composition, pollutant transport, and the deposition of nitrogen and sulfur to ecosystems.</p>
+<p style="border-left: 3px solid #d9dee6; padding-left: 12px; margin-bottom: 14px;"><strong>Exposure Inequality and Human Impacts</strong><br>Differences in air pollution and heat exposure across places and populations, and their implications for health and labor productivity.</p>
+<p style="border-left: 3px solid #d9dee6; padding-left: 12px; margin-bottom: 0;"><strong>Data-Driven Atmospheric Modeling</strong><br>Combining observations, process-based models, and machine learning to estimate air pollution where monitoring is sparse and predict air quality responses to emission changes.</p>
 </div>
 
 ## Contact
