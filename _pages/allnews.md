@@ -146,7 +146,7 @@ permalink: /allnews.html
   };
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && document.getElementById('newsModal').getAttribute('aria-hidden') === 'false') {
-      window.closeNewsModal(e);
+      window.closeNewsModal();
     }
   });
 
