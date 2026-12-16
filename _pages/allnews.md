@@ -22,7 +22,7 @@ permalink: /allnews.html
 </nav>
 
 <!-- 大图弹窗 -->
-<div id="newsModal" class="news-modal" aria-hidden="true" role="dialog" aria-label="News image modal" onclick="closeNewsModal(event)">
+<div markdown="0" id="newsModal" class="news-modal" aria-hidden="true" role="dialog" aria-label="News image modal" onclick="closeNewsModal(event)">
   <div class="news-modal__inner" role="document">
     <button type="button" class="btn btn-light btn-sm news-modal__close" aria-label="Close" onclick="closeNewsModal(event)">×</button>
     <img id="newsModalImg" alt="" />
