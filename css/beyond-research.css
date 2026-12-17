@@ -36,11 +36,19 @@
 }
 .beyond p { margin: .35rem 0 1rem; }
 
-/* Use the source aspect ratios as flex weights to keep each frame intact. */
+/* Only the gallery uses the chosen crop. The viewer shows the full photo. */
 .br-row { display: flex; gap: 12px; align-items: flex-start; }
 .br-photo { flex: var(--ratio) 1 0%; display: block; min-width: 0; cursor: zoom-in; }
 .br-photo:only-child { max-width: 640px; }
-.br-photo img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.br-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ratio);
+  object-fit: cover;
+  object-position: var(--focus, center);
+  border-radius: 6px;
+}
 .br-photo:focus-visible { outline: 3px solid #1d5699; outline-offset: 3px; }
 .br-viewer > img { touch-action: pan-y pinch-zoom; }
 .br-controls button[disabled] { visibility: hidden; }
@@ -85,4 +93,7 @@ html, body, #body-content, .container-fluid, .container-lg { min-width: 0 !impor
   .br-row { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 4px; scrollbar-width: thin; padding: 4px; margin: -4px; }
   .br-photo:not(:only-child) { flex: 0 0 auto; scroll-snap-align: start; }
   .br-photo:not(:only-child) img { height: 51vw; width: auto; }
+  /* Fit both portraits together after scrolling past the bridge. */
+  #suzhou .br-row { container-type: inline-size; }
+  #suzhou .br-photo img { height: 55cqw; }
 }

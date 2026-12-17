@@ -2,7 +2,7 @@
 layout: default
 title: "Beyond Research | Jiangshan Mu"
 permalink: /beyond-research
-excerpt: "Changbai Mountain, Jilin, China, in July 2021. Heaven Lake by day and the Milky Way above the ridge at night."
+excerpt: "Photos and memories from Changbai Mountain in July 2021 and Suzhou in September 2022."
 trips:
   - date: "2021-07"
     month: July 2021
@@ -22,8 +22,30 @@ trips:
         alt: The Milky Way above the dark ridge of Changbai Mountain
         width: 1920
         height: 1280
+  - date: "2022-09"
+    month: September 2022
+    slug: suzhou
+    place: Suzhou, Jiangsu, China
+    note: I went to Suzhou to test a CIMS instrument. In my spare time, I explored the city with my camera, stopping at Maple Bridge and the pagoda on Tiger Hill.
+    photos:
+      - file: beyond-research/2022-09-suzhou/SZ1.jpg
+        alt: White walls and dark tiled roofs framed by the stone arch of Maple Bridge
+        width: 1920
+        height: 1280
+        crop_ratio: 1.65
+        position: 50% 80%
+      - file: beyond-research/2022-09-suzhou/SZ2.jpg
+        alt: Standing with my camera in front of a stone inscription beneath the pines
+        width: 1279
+        height: 1706
+        crop_ratio: 1.1
+        position: 50% 100%
+      - file: beyond-research/2022-09-suzhou/SZ3.jpg
+        alt: The pagoda on Tiger Hill rising above the trees
+        width: 1280
+        height: 1920
 ---
-<link rel="stylesheet" href="{{ '/css/beyond-research.css' | relative_url }}?v=timeline1">
+<link rel="stylesheet" href="{{ '/css/beyond-research.css' | relative_url }}?v=suzhou1">
 <main class="beyond">
   <h1>Beyond Research</h1>
   {% assign trips = page.trips | sort: 'date' %}
@@ -36,7 +58,8 @@ trips:
       <div class="br-row">
         {% for photo in trip.photos %}
         {% assign url = photo.file | prepend: '/images/' | relative_url %}
-        <a class="br-photo" style="--ratio:{{ photo.width | times: 1.0 | divided_by: photo.height | round: 5 }}" href="{{ url }}" data-caption="{{ trip.place | escape }} · {{ trip.month }}">
+        {% assign native_ratio = photo.width | times: 1.0 | divided_by: photo.height | round: 5 %}
+        <a class="br-photo" style="--ratio:{{ photo.crop_ratio | default: native_ratio }}{% if photo.position %};--focus:{{ photo.position }}{% endif %}" href="{{ url }}" data-caption="{{ trip.place | escape }} · {{ trip.month }}">
           <img src="{{ url }}" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt | escape }}"{% unless forloop.parentloop.first %} loading="lazy"{% endunless %}>
         </a>
         {% endfor %}
