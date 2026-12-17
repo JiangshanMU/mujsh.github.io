@@ -2,7 +2,7 @@
 layout: default
 title: "Beyond Research | Jiangshan Mu"
 permalink: /beyond-research
-excerpt: "Photos and memories from Madrid, Hong Kong and Macao, Zibo, Yangkou on Mount Lao, Suzhou, and Changbai Mountain."
+excerpt: "Photos and memories from Tres Cantos, Madrid, Hong Kong and Macao, Zibo, Yangkou on Mount Lao, Suzhou, and Changbai Mountain."
 trips:
   - date: "2021-07"
     month: July 2021
@@ -116,11 +116,37 @@ trips:
         alt: People on a sunlit grassy slope overlooking Madrid
         width: 1920
         height: 1280
+  - date: "2024-02"
+    month: February 2024
+    slug: tres-cantos
+    place: Tres Cantos, Spain
+    note: On my first hiking trip, I walked more than 20 km through the countryside around Tres Cantos. I still remember how good the Madrid sunshine felt in February.
+    photos:
+      - file: beyond-research/2024-02-tres-cantos/TRES1.jpg
+        alt: A lone tree silhouetted against an orange and blue sky
+        width: 1920
+        height: 1280
+      - file: beyond-research/2024-02-tres-cantos/TRES2.jpg
+        alt: Standing on stepping stones in a sunlit stream near Tres Cantos
+        width: 1279
+        height: 1923
+        crop_ratio: 1.0
+        position: 50% 100%
+      - file: beyond-research/2024-02-tres-cantos/TRES3.jpg
+        alt: Lights in Tres Cantos below a mountain ridge at dusk
+        width: 1920
+        height: 1280
 ---
 <link rel="stylesheet" href="{{ '/css/beyond-research.css' | relative_url }}?v=suzhou1">
 <main class="beyond">
   <h1>Beyond Research</h1>
-  {% assign trips = page.trips | sort: 'date' | reverse %}
+  {% comment %}Show the most recently added trip first within each month.{% endcomment %}
+  {% assign months = page.trips | map: 'date' | uniq | sort | reverse %}
+  {% assign trips = '' | split: ',' %}
+  {% for month in months %}
+    {% assign monthly_trips = page.trips | where: 'date', month | reverse %}
+    {% assign trips = trips | concat: monthly_trips %}
+  {% endfor %}
   {% for trip in trips %}
   <article id="{{ trip.slug }}" aria-labelledby="{{ trip.slug }}-title">
     <time datetime="{{ trip.date }}">{{ trip.month }}</time>
