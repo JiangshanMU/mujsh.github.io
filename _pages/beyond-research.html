@@ -2,85 +2,49 @@
 layout: default
 title: "Beyond Research | Jiangshan Mu"
 permalink: /beyond-research
-excerpt: "Running a half marathon with friends, playing badminton, and hiking in the mountains of Shandong."
-trails:
-  - name: Mount Tai
-    date: June 2025
-    photo: mount_tai.jpg
-    alt: Our group under the stone arch at Zhongtianmen in the mist
-    caption: On a two-day hike with CHANGE, we stopped for a photo in the fog at Zhongtianmen.
-  - name: Jufeng, Laoshan
-    date: October 2024
-    photo: laoshan2024.jpg
-    alt: Standing beside Chinese inscriptions carved into the granite at Laoshan
-    caption: I joined the TRACE group for a climb to Jufeng, the highest peak in Laoshan.
-  - name: Heshan, Qingdao
-    date: May 2024
-    photo: HeshanHike.jpg
-    alt: The TRACE group on a rocky outcrop above the mist
-    caption: I caught up with friends from TRACE on a misty hike up Heshan.
+excerpt: "Changbai Mountain, Jilin, in July 2021. Heaven Lake by day and the Milky Way above the ridge at night."
+trips:
+  - date: "2021-07"
+    month: July 2021
+    slug: changbai-mountain
+    place: Changbai Mountain, Jilin
+    local_name: 长白山
+    note: In the sunlight, Heaven Lake was a deep blue. After dark, I could see the Milky Way above the ridge.
+    photos:
+      - file: beyond-research/2021-07-changbai/CBS1.jpg
+        alt: Heaven Lake surrounded by sunlit cliffs
+        width: 1706
+        height: 1279
+      - file: beyond-research/2021-07-changbai/CBS2.jpg
+        alt: A portrait at the crater rim overlooking Heaven Lake
+        width: 1440
+        height: 960
+      - file: beyond-research/2021-07-changbai/CBS3.jpg
+        alt: The Milky Way above the dark ridge of Changbai Mountain
+        width: 1920
+        height: 1280
 ---
-<link rel="stylesheet" href="{{ '/css/beyond-research.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/css/beyond-research.css' | relative_url }}?v=trips1">
 <main class="beyond">
-  <header class="br-intro">
-    <div>
-      <h1>Beyond Research</h1>
-      <p>Some of the people I work with are also the ones I run with, hike with, and try to beat at badminton.</p>
-      <nav class="br-index" aria-label="On this page">
-        <a href="#running">Running</a>
-        <a href="#badminton">Badminton</a>
-        <a href="#hiking">Hiking</a>
-      </nav>
-    </div>
-    <figure>
-      {% assign cover = '/images/changer_luoshan_yangkou_20250424.jpg' | relative_url %}
-      <a class="br-photo" href="{{ cover }}" data-caption="Yangkou, Laoshan · April 2025">
-        <img src="{{ cover }}" width="1706" height="1279" alt="A group selfie on the stone steps at Yangkou" fetchpriority="high">
+  <h1>Beyond Research</h1>
+  {% assign trips = page.trips | sort: 'date' %}
+  {% for trip in trips %}
+  <article id="{{ trip.slug }}" aria-labelledby="{{ trip.slug }}-title">
+    <header>
+      <h2 id="{{ trip.slug }}-title">{{ trip.place | escape }} <small lang="zh-Hans">{{ trip.local_name }}</small></h2>
+      <time datetime="{{ trip.date }}">{{ trip.month }}</time>
+    </header>
+    <p>{{ trip.note | escape }}</p>
+    <div class="br-row">
+      {% for photo in trip.photos %}
+      {% assign url = photo.file | prepend: '/images/' | relative_url %}
+      <a class="br-photo" style="--ratio:{{ photo.width | times: 1.0 | divided_by: photo.height | round: 5 }}" href="{{ url }}" data-caption="{{ trip.place | escape }} · {{ trip.month }}">
+        <img src="{{ url }}" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt | escape }}"{% unless forloop.parentloop.first %} loading="lazy"{% endunless %}>
       </a>
-      <figcaption>Yangkou, Laoshan <span>April 2025</span></figcaption>
-    </figure>
-  </header>
-
-  <div class="br-pair">
-    <section id="running">
-      {% assign run = '/images/halfmarathon_20250713.jpg' | relative_url %}
-      <a class="br-photo" href="{{ run }}" data-caption="A half marathon with friends · July 13, 2025">
-        <img src="{{ run }}" alt="The three of us holding up two fingers on one hand and one on the other for 21 km" width="1279" height="1706" loading="lazy">
-      </a>
-      <p class="br-meta">Running <span>July 13, 2025</span></p>
-      <h2>A half marathon with friends</h2>
-      <p>Two fingers on one hand, one on the other. That’s how Yuqiang Zhang, Zhaoqi Gao, and I marked 21&nbsp;km together.</p>
-    </section>
-    <section id="badminton">
-      {% assign court = '/images/badminton2024.jpg' | relative_url %}
-      <a class="br-photo" href="{{ court }}" data-caption="The badminton tournament · November 17, 2024">
-        <img src="{{ court }}" alt="Badminton players holding their certificates on the court at the 2024 tournament" width="1706" height="1279" loading="lazy">
-      </a>
-      <p class="br-meta">Badminton <span>November 2023 &amp; 2024</span></p>
-      <h2>Two years on the court</h2>
-      <p>I won the men’s singles title in 2023 and again in 2024. In 2023, my colleagues from TRACE also took the top four spots in women’s singles.</p>
-    </section>
-  </div>
-
-  <section id="hiking">
-    <p class="br-meta">Hiking</p>
-    <h2>On the trails of Shandong</h2>
-    <div class="br-trails">
-      {% for trail in page.trails %}
-      {% assign photo = trail.photo | prepend: '/images/' | relative_url %}
-      <figure>
-        <a class="br-photo" href="{{ photo }}" data-caption="{{ trail.name | escape }} · {{ trail.date }}">
-          <img src="{{ photo }}" alt="{{ trail.alt | escape }}" loading="lazy">
-        </a>
-        <figcaption>
-          <h3>{{ trail.name }}</h3>
-          <p class="br-date">{{ trail.date }}</p>
-          <p>{{ trail.caption }}</p>
-        </figcaption>
-      </figure>
       {% endfor %}
     </div>
-  </section>
+  </article>
+  {% endfor %}
 </main>
 
 <dialog class="br-viewer" aria-label="Enlarged photos">
@@ -92,4 +56,4 @@ trails:
     <button type="button" class="br-next" aria-label="Next photo">→</button>
   </div>
 </dialog>
-<script src="{{ '/js/beyond-research.js' | relative_url }}" defer></script>
+<script src="{{ '/js/beyond-research.js' | relative_url }}?v=trips1" defer></script>
