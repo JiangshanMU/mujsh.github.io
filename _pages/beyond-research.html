@@ -8,7 +8,6 @@ trips:
     month: July 2021
     slug: changbai-mountain
     place: Changbai Mountain, Jilin
-    local_name: 长白山
     note: In the sunlight, Heaven Lake was a deep blue. After dark, I could see the Milky Way above the ridge.
     photos:
       - file: beyond-research/2021-07-changbai/CBS1.jpg
@@ -24,14 +23,14 @@ trips:
         width: 1920
         height: 1280
 ---
-<link rel="stylesheet" href="{{ '/css/beyond-research.css' | relative_url }}?v=trips1">
+<link rel="stylesheet" href="{{ '/css/beyond-research.css' | relative_url }}?v=trips2">
 <main class="beyond">
   <h1>Beyond Research</h1>
   {% assign trips = page.trips | sort: 'date' %}
   {% for trip in trips %}
   <article id="{{ trip.slug }}" aria-labelledby="{{ trip.slug }}-title">
     <header>
-      <h2 id="{{ trip.slug }}-title">{{ trip.place | escape }} <small lang="zh-Hans">{{ trip.local_name }}</small></h2>
+      <h2 id="{{ trip.slug }}-title">{{ trip.place | escape }}</h2>
       <time datetime="{{ trip.date }}">{{ trip.month }}</time>
     </header>
     <p>{{ trip.note | escape }}</p>
