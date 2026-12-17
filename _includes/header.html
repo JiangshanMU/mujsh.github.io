@@ -1,14 +1,15 @@
 <nav class="navbar navbar-expand-md sticky-top navbar-dark" style="background-color: #1d5699;">
-  <div class="container-fluid position-relative">
-    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+  <div class="container-fluid d-md-grid" style="grid-template-columns:minmax(max-content, 1fr) auto 1fr; column-gap:min(2vw, 1.5rem);">
+    <div class="collapse navbar-collapse order-last order-md-first" id="navbarNavAltMarkup">
       <div class="navbar-nav">
         <a class="nav-link" href="{{ site.url }}{{ site.baseurl }}/">Home</a>
         <a class="nav-link" href="{{ site.url }}{{ site.baseurl }}/publications">Publications</a>
         <a class="nav-link" href="{{ site.url }}{{ site.baseurl }}/research">Research</a>
         <a class="nav-link" href="{{ site.url }}{{ site.baseurl }}/photos">Photos</a>
+        <a class="nav-link{% if page.url == '/beyond-research' %} active{% endif %}" href="{{ '/beyond-research' | relative_url }}"{% if page.url == '/beyond-research' %} aria-current="page"{% endif %}>Beyond Research</a>
       </div>
     </div>
-    <a class="navbar-brand position-absolute top-50 start-50 translate-middle text-center" href="{{ site.url }}{{ site.baseurl }}/">
+    <a class="navbar-brand m-0 text-center" href="{{ site.url }}{{ site.baseurl }}/">
       {{ site.title | default: "Jiangshan Mu, Ph.D." }}
     </a>
     <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
