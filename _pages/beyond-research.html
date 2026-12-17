@@ -23,24 +23,24 @@ trips:
         width: 1920
         height: 1280
 ---
-<link rel="stylesheet" href="{{ '/css/beyond-research.css' | relative_url }}?v=trips3">
+<link rel="stylesheet" href="{{ '/css/beyond-research.css' | relative_url }}?v=timeline1">
 <main class="beyond">
   <h1>Beyond Research</h1>
   {% assign trips = page.trips | sort: 'date' %}
   {% for trip in trips %}
   <article id="{{ trip.slug }}" aria-labelledby="{{ trip.slug }}-title">
-    <header>
+    <time datetime="{{ trip.date }}">{{ trip.month }}</time>
+    <div class="br-entry">
       <h2 id="{{ trip.slug }}-title">{{ trip.place | escape }}</h2>
-      <time datetime="{{ trip.date }}">{{ trip.month }}</time>
-    </header>
-    <p>{{ trip.note | escape }}</p>
-    <div class="br-row">
-      {% for photo in trip.photos %}
-      {% assign url = photo.file | prepend: '/images/' | relative_url %}
-      <a class="br-photo" style="--ratio:{{ photo.width | times: 1.0 | divided_by: photo.height | round: 5 }}" href="{{ url }}" data-caption="{{ trip.place | escape }} · {{ trip.month }}">
-        <img src="{{ url }}" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt | escape }}"{% unless forloop.parentloop.first %} loading="lazy"{% endunless %}>
-      </a>
-      {% endfor %}
+      <p>{{ trip.note | escape }}</p>
+      <div class="br-row">
+        {% for photo in trip.photos %}
+        {% assign url = photo.file | prepend: '/images/' | relative_url %}
+        <a class="br-photo" style="--ratio:{{ photo.width | times: 1.0 | divided_by: photo.height | round: 5 }}" href="{{ url }}" data-caption="{{ trip.place | escape }} · {{ trip.month }}">
+          <img src="{{ url }}" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt | escape }}"{% unless forloop.parentloop.first %} loading="lazy"{% endunless %}>
+        </a>
+        {% endfor %}
+      </div>
     </div>
   </article>
   {% endfor %}

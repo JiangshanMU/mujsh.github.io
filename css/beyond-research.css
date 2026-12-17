@@ -1,11 +1,39 @@
 /* Only loaded on Beyond Research. */
 .beyond { max-width: 1100px; margin: 0 auto; color: #34495b; font-size: 1rem; line-height: 1.55; }
 .beyond h1, .beyond h2, .beyond p { font: inherit; margin: 0; }
-.beyond h1 { margin-bottom: .75rem; font-weight: 700; }
-.beyond article { padding: 1rem 0 2rem; border-top: 1px solid #dae2e9; scroll-margin-top: 3.5rem; }
+.beyond h1 { padding-bottom: .75rem; border-bottom: 1px solid #dae2e9; margin-bottom: 1.25rem; font-weight: 700; }
+
+/* Each trip continues the line to the next date, including the gap below its photos. */
+.beyond article {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  column-gap: 1rem;
+  padding: 0 0 2.5rem 1.65rem;
+  scroll-margin-top: 3.5rem;
+}
 .beyond article:last-child { padding-bottom: 0; }
-.beyond article header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .35rem 1rem; }
-.beyond time { color: #576e81; white-space: nowrap; }
+.beyond article::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 4px;
+  width: 2px;
+  background: #c6d7e7;
+}
+.beyond article:first-of-type::before { top: .775em; }
+.beyond time { color: #1d5699; white-space: nowrap; align-self: start; }
+.beyond time::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .775em;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px white;
+}
 .beyond p { margin: .35rem 0 1rem; }
 
 /* Use the source aspect ratios as flex weights to keep each frame intact. */
@@ -45,6 +73,7 @@ html, body, #body-content, .container-fluid, .container-lg { min-width: 0 !impor
 }
 @media (max-width: 767.98px) {
   .navbar .navbar-brand { font-size: clamp(.78rem, 3.8vw, 1.1rem); }
+  .beyond article { grid-template-columns: minmax(0, 1fr); row-gap: .25rem; padding-left: 1.375rem; }
   .br-row { gap: 8px; }
   .br-controls { font-size: .9rem; }
   #footer .hstack { flex-wrap: wrap; }
@@ -53,7 +82,7 @@ html, body, #body-content, .container-fluid, .container-lg { min-width: 0 !impor
   #footer .ms-auto { text-align: left !important; margin-left: 0 !important; }
 }
 @media (max-width: 639.98px) {
-  .br-row { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding: 4px; margin: -4px; }
+  .br-row { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 4px; scrollbar-width: thin; padding: 4px; margin: -4px; }
   .br-photo:not(:only-child) { flex: 0 0 auto; scroll-snap-align: start; }
   .br-photo:not(:only-child) img { height: 51vw; width: auto; }
 }
