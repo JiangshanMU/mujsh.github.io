@@ -48,7 +48,7 @@ trips:
 <link rel="stylesheet" href="{{ '/css/beyond-research.css' | relative_url }}?v=suzhou1">
 <main class="beyond">
   <h1>Beyond Research</h1>
-  {% assign trips = page.trips | sort: 'date' %}
+  {% assign trips = page.trips | sort: 'date' | reverse %}
   {% for trip in trips %}
   <article id="{{ trip.slug }}" aria-labelledby="{{ trip.slug }}-title">
     <time datetime="{{ trip.date }}">{{ trip.month }}</time>
