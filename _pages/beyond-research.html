@@ -484,6 +484,7 @@ trips:
 <link rel="stylesheet" href="{{ '/css/beyond-research.css' | relative_url }}?v=suzhou1">
 <main class="beyond">
   <h1>Beyond Research</h1>
+  <p style="text-wrap: balance;">Here are a few snapshots from my travels beyond the lab. I did much of my exploring between conference sessions or during breaks from experiments. As you scroll down, I get younger, my hairstyle changes, and so does my waistline. My feelings about these places have changed, too, in ways the camera can’t quite capture.</p>
   {% comment %}Show the most recently added trip first within each month.{% endcomment %}
   {% assign months = page.trips | map: 'date' | uniq | sort | reverse %}
   {% assign trips = '' | split: ',' %}
