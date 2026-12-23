@@ -19,6 +19,13 @@ The gallery is arranged chronologically from bottom to top, with earlier photos 
   <p style="max-width:900px; margin:10px auto 0 auto; text-align:center; color:#555;">Xue/Zhang’s Group in San Francisco, December 11, 2026.<br>From left to right: Jiangshan Mu, Yingnan Zhang, Yuqiang Zhang, Bin Luo and Xuelian Zhong.</p>
 </div>
 
+<div class="photo-entry" markdown="0" style="margin-bottom: 36px;">
+  <a href="{{ site.url }}{{ site.baseurl }}/images/photos/20261204.png" style="display:block; max-width:900px; margin:0 auto;" aria-label="View the full photo of Shindell’s group in Durham on December 4, 2026">
+    <img src="{{ site.url }}{{ site.baseurl }}/images/photos/20261204.png" alt="Five members of Shindell’s group in front of the School of the Environment sign in Durham" width="1448" height="1086" loading="lazy" style="width:100%; height:auto; display:block; border-radius:6px; border:1px solid #ddd;">
+  </a>
+  <p style="max-width:900px; margin:10px auto 0 auto; text-align:center; color:#555;">Shindell’s Group in Durham, December 04, 2026.<br>From left to right: Han Wang, Yifei Yan, Drew Shindell, Qianru Zhang, and Jiangshan Mu.</p>
+</div>
+
 <div class="photo-entry" style="margin-bottom: 36px;">
   <img src="{{ site.url }}{{ site.baseurl }}/images/photos/drew0910.jpg" alt="Photo 23" style="width:100%; max-width:900px; display:block; margin:0 auto; border-radius:6px; border:1px solid #ddd;">
   <p style="max-width:900px; margin:10px auto 0 auto; text-align:center; color:#555;">Shindell's Group in Durham, September 10, 2026.<br>From left to right: Claire Yu, Chi Zhang, Drew Shindell, Jiangshan Mu, Qianru Zhang, and Yifei Yan.</p>
